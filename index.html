@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoBot AI - הזמנת מקום בהקשה אחת</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="animate-fade-in">
+            <nav class="glass"
+                style="margin: 20px; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo" style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">RestoBot AI</div>
+                <div id="user-controls" class="nav-links">
+                    <button id="login-btn" class="btn-primary glow-on-hover" onclick="showLogin()">התחבר</button>
+                    <span id="user-greeting" style="display: none; font-weight: 600;"></span>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal-overlay">
+            <div class="glass modal-content animate-fade-in">
+                <h2 style="margin-bottom: 20px;">התחברות למערכת</h2>
+                <input type="text" id="login-name" placeholder="שם מלא">
+                <input type="email" id="login-email" placeholder="אימייל">
+                <button class="btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleLogin()">התחבר
+                    עכשיו</button>
+                <p style="margin-top: 15px; font-size: 0.8rem; color: var(--text-muted); cursor: pointer;"
+                    onclick="hideLogin()">ביטול</p>
+            </div>
+        </div>
+
+        <main style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+            <section class="hero animate-fade-in" style="text-align: center; margin-bottom: 80px;">
+                <h1
+                    style="font-size: 3.5rem; margin-bottom: 20px; background: linear-gradient(to right, #fff, #f59e0b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    הזמינו שולחן תוך שניות עם AI</h1>
+                <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px;">הסוכן
+                    החכם שיודע בדיוק איפה יש מקום פנוי במסעדות הכי טובות בעיר.</p>
+                <button class="btn-primary glow-on-hover" style="font-size: 1.2rem; padding: 16px 40px;"
+                    onclick="scrollToChat()">בואו נתחיל</button>
+            </section>
+
+            <section id="chat-container" class="glass animate-fade-in"
+                style="max-width: 800px; margin: 0 auto; min-height: 500px; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+                <div class="chat-header"
+                    style="padding: 20px; border-bottom: 1px solid var(--glass-border); background: rgba(245, 158, 11, 0.1);">
+                    <h3 style="display: flex; align-items: center; gap: 10px;">
+                        <span
+                            style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; display: inline-block;"></span>
+                        סוכן הזמנות RestoBot
+                    </h3>
+                </div>
+                <div id="chat-messages"
+                    style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;">
+                    <div class="message bot glass"
+                        style="align-self: flex-start; padding: 12px 18px; max-width: 80%; border-bottom-right-radius: 4px;">
+                        שלום! אני RestoBot. איפה תרצו לאכול היום? אני יכול לעזור לכם למצוא שולחן פנוי ברגע.
+                    </div>
+                </div>
+                <div class="chat-input-area" style="padding: 20px; border-top: 1px solid var(--glass-border);">
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="user-input" placeholder="למשל: מחפש שולחן ל-2 בתל אביב להערב..."
+                            style="flex: 1; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 20px; color: white; outline: none;">
+                        <button class="btn-primary" onclick="sendMessage()">שלח</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function scrollToChat() {
+            document.getElementById('chat-container').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
